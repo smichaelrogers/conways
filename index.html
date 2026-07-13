@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conway's Game of Life</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="canvas-wrapper">
+            <canvas id="gridCanvas" width="512" height="512"></canvas>
+            <div class="drawing-hint">Click & drag to draw cells</div>
+        </div>
+        
+        <aside class="control-panel">
+            <header>
+                <h1>Conway's Game of Life</h1>
+                <p>Cellular Automata Simulator</p>
+            </header>
+
+            <div class="control-group">
+                <div class="main-controls">
+                    <button id="playPauseBtn" class="primary-btn">Start</button>
+                    <button id="stepBtn" class="secondary-btn">Step</button>
+                    <button id="resetBtn" class="danger-btn">Clear</button>
+                    <button id="randomizeBtn" class="action-btn">Randomize</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label for="speedSlider">Simulation Speed</label>
+                <div class="slider-container">
+                    <span class="slider-label">Slow</span>
+                    <input type="range" id="speedSlider" min="1" max="60" value="30">
+                    <span class="slider-label">Fast</span>
+                </div>
+                <div class="value-display" id="speedValue">30 FPS</div>
+            </div>
+
+            <div class="control-group rules-group">
+                <h3>Cellular Automata Rules</h3>
+                <p class="rules-desc">Standard Game of Life is B3/S23</p>
+                
+                <div class="rule-input">
+                    <label for="bornRule">Born (Neighbors)</label>
+                    <input type="text" id="bornRule" value="3" placeholder="e.g. 3">
+                </div>
+                
+                <div class="rule-input">
+                    <label for="surviveRule">Survive (Neighbors)</label>
+                    <input type="text" id="surviveRule" value="23" placeholder="e.g. 23">
+                </div>
+                
+                <button id="applyRulesBtn" class="action-btn small-btn">Apply Rules</button>
+                <div id="ruleError" class="error-msg"></div>
+            </div>
+            
+            <div class="stats-panel">
+                <div class="stat">
+                    <span class="stat-label">Generation</span>
+                    <span class="stat-value" id="generationCount">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Live Cells</span>
+                    <span class="stat-value" id="liveCellsCount">0</span>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
